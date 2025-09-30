@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ko" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>재무비율 건강검진 – Wiggle Style</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'system-ui', 'sans-serif'],
+            body: ['Nunito Sans', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            wiggle: {
+              yellow: '#FFD84D',
+              blue:   '#1E63FF',
+              pink:   '#FF5CA0',
+              green:  '#00C27A',
+              navy:   '#102A83',
+              cream:  '#FFF7D6'
+            }
+          },
+          boxShadow: {
+            candy: '0 12px 24px -8px rgba(255, 92, 160, 0.25), 0 8px 18px -6px rgba(30, 99, 255, 0.20)',
+            soft: '0 10px 28px -12px rgba(16,42,131,0.20)'
+          },
+          borderRadius: {
+            xl2: '1.25rem'
+          },
+          keyframes: {
+            floaty: { '0%,100%':{ transform:'translateY(0)' }, '50%':{ transform:'translateY(-6px)' } }
+          },
+          animation: { floaty: 'floaty 4s ease-in-out infinite' }
+        }
+      }
+    }
+  </script>
+  <style>
+    .hero-bg {
+      background:
+        radial-gradient(1200px 400px at 20% 10%, rgba(255,92,160,0.18), transparent 60%),
+        radial-gradient(1000px 380px at 80% 0%, rgba(30,99,255,0.18), transparent 60%),
+        linear-gradient(180deg, #FFF7D6 0%, #FFEFA6 40%, #FFD84D 100%);
+    }
+    .dark .hero-bg {
+      background:
+        radial-gradient(1200px 400px at 20% 10%, rgba(255,92,160,0.2), transparent 60%),
+        radial-gradient(1000px 380px at 80% 0%, rgba(30,99,255,0.25), transparent 60%),
+        linear-gradient(180deg, #1f1b2e 0%, #251d3e 40%, #102A83 100%);
+    }
+  </style>
+</head>
+<body class="h-full font-body bg-wiggle-cream text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+  <!-- Top Bar -->
+  <div class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200 dark:bg-slate-900/70 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4">
+      <header class="flex items-center justify-between py-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-wiggle-blue text-white flex items-center justify-center shadow-candy text-xl">💙</div>
+          <div>
+            <h1 class="font-display text-[22px] font-semibold leading-none">재무비율 건강검진</h1>
+            <p class="text-[12px] text-slate-500">귀엽고 빠르게 보는 Liquidity · Leverage · Efficiency · Profitability</p>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button id="btnSample" class="px-3 py-2 rounded-full text-sm bg-wiggle-blue text-white hover:brightness-110 shadow-candy">✨ 샘플</button>
+          <button id="btnExport" class="px-3 py-2 rounded-full text-sm bg-white border border-wiggle-blue text-wiggle-blue hover:bg-wiggle-blue/10">⬇️ CSV</button>
+          <button id="btnReset" class="px-3 py-2 rounded-full text-sm bg-white border border-slate-200 hover:bg-slate-50">🔄 초기화</button>
+          <button id="btnTheme" title="라이트/다크" class="px-3 py-2 rounded-full text-sm bg-wiggle-pink text-white hover:brightness-110">🌙</button>
+        </div>
+      </header>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero-bg">
+    <div class="max-w-6xl mx-auto px-4 py-10 sm:py-14">
+      <div class="grid md:grid-cols-5 gap-6 items-center">
+        <div class="md:col-span-3">
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-wiggle-navy">숫자도 귀엽게, 결과는 정확하게 💫</h2>
+          <p class="mt-3 text-[15px] text-slate-700">매출·원가·자산/부채만 넣으면 유동성, 레버리지, 효율성, 수익성을 한눈에!<br/>분모가 없으면 자동으로 “—” 처리해요.</p>
+          <div class="mt-4 flex flex-wrap gap-2 text-sm">
+            <span class="px-3 py-1 rounded-full bg-white/80 border border-white shadow-soft">자동 저장</span>
+            <span class="px-3 py-1 rounded-full bg-white/80 border border-white shadow-soft">CSV 내보내기</span>
+            <span class="px-3 py-1 rounded-full bg-white/80 border border-white shadow-soft">다크모드</span>
+          </div>
+        </div>
+        <div class="md:col-span-2">
+          <div class="relative">
+            <div class="absolute -top-6 -left-6 w-16 h-16 rounded-2xl bg-wiggle-pink animate-floaty"></div>
+            <div class="absolute -bottom-6 -right-6 w-20 h-20 rounded-full bg-wiggle-blue animate-floaty" style="animation-delay:1s"></div>
+            <div class="bg-white rounded-2xl p-4 shadow-candy border border-white">
+              <div class="grid grid-cols-2 gap-3 text-sm">
+                <div class="rounded-xl p-3 border-2 border-wiggle-blue/30">
+                  <div class="text-[12px] text-slate-500">Current</div>
+                  <div class="text-xl font-display font-semibold text-wiggle-blue" id="heroCurrent">—</div>
+                </div>
+                <div class="rounded-xl p-3 border-2 border-wiggle-pink/30">
+                  <div class="text-[12px] text-slate-500">Quick</div>
+                  <div class="text-xl font-display font-semibold text-wiggle-pink" id="heroQuick">—</div>
+                </div>
+                <div class="rounded-xl p-3 border-2 border-wiggle-green/30">
+                  <div class="text-[12px] text-slate-500">Debt Ratio</div>
+                  <div class="text-xl font-display font-semibold text-wiggle-green" id="heroDebt">—</div>
+                </div>
+                <div class="rounded-xl p-3 border-2 border-wiggle-yellow/50">
+                  <div class="text-[12px] text-slate-500">CCC</div>
+                  <div class="text-xl font-display font-semibold text-wiggle-navy" id="heroCCC">—</div>
+                </div>
+              </div>
+              <p class="mt-2 text-[12px] text-slate-500">* 샘플 클릭하면 미리보기 업데이트!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <nav class="flex items-center gap-2 text-sm">
+      <button data-tab="inputs" class="tab-btn px-4 py-2 rounded-full bg-wiggle-blue text-white shadow-candy">입력</button>
+      <button data-tab="ratios" class="tab-btn px-4 py-2 rounded-full bg-white border-2 border-wiggle-blue text-wiggle-blue hover:bg-wiggle-blue/10">비율</button>
+      <button data-tab="about"  class="tab-btn px-4 py-2 rounded-full bg-white border-2 border-wiggle-pink text-wiggle-pink hover:bg-wiggle-pink/10">도움말</button>
+    </nav>
+
+    <!-- CONTENT: Inputs -->
+    <section id="tab-inputs" class="mt-5">
+      <div class="grid lg:grid-cols-12 gap-6">
+        <!-- Statements -->
+        <div class="lg:col-span-7 bg-white rounded-xl2 border-2 border-wiggle-blue/20 p-5 shadow-soft">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display text-lg text-wiggle-navy">재무제표 입력</h3>
+            <span class="text-xs px-3 py-1 rounded-full bg-wiggle-yellow text-wiggle-navy">Auto Save</span>
+          </div>
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- Income Statement -->
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wide text-wiggle-blue mb-2">손익계산서(기간)</h4>
+              <div class="grid gap-3" id="incomeFields"></div>
+            </div>
+            <!-- Balance Sheet (End) -->
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wide text-wiggle-pink mb-2">재무상태표(기말)</h4>
+              <div class="grid gap-3" id="balanceEndFields"></div>
+            </div>
+            <!-- Balance Sheet (Beginning) -->
+            <div class="md:col-span-2">
+              <div class="my-3 h-2 rounded-full bg-gradient-to-r from-wiggle-blue/20 via-wiggle-yellow/60 to-wiggle-pink/30"></div>
+              <h4 class="text-xs font-bold uppercase tracking-wide text-wiggle-green mb-2">재무상태표(기초)</h4>
+              <div class="grid md:grid-cols-3 gap-3" id="balanceBegFields"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Options & Snapshot -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white rounded-xl2 border-2 border-wiggle-pink/20 p-5">
+            <h3 class="font-display text-lg text-wiggle-navy mb-2">옵션</h3>
+            <label class="flex items-center justify-between gap-4 text-[15px] py-1">
+              <span>매출총이익 자동계산 (매출−매출원가)</span>
+              <input type="checkbox" id="autoGross" class="h-5 w-5 accent-wiggle-blue" checked>
+            </label>
+            <div class="mt-3 grid gap-1">
+              <label for="currency" class="text-slate-600">통화 기호</label>
+              <input id="currency" class="border-2 rounded-full px-4 py-2 focus:ring-2 focus:ring-wiggle-blue focus:outline-none" maxlength="3" value="₩"/>
+            </div>
+            <div class="mt-4 text-xs bg-wiggle-cream rounded-xl p-3 border border-wiggle-yellow/50">
+              <p class="font-semibold mb-1">TIP</p>
+              <ul class="list-disc pl-4 space-y-1">
+                <li>모르는 값은 비워두세요. 분모가 없으면 “—” 표시</li>
+                <li>기초·기말 모두 입력 시 평균잔액 기반 지표(ROA/ROE/회전율) 계산</li>
+                <li>상단의 <b>샘플</b>로 즉시 테스트</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl2 border-2 border-wiggle-blue/20 p-5">
+            <h3 class="font-display text-lg text-wiggle-navy mb-3">요약 스냅샷</h3>
+            <div class="grid grid-cols-2 gap-3 text-sm" id="snapshotBox"></div>
+            <p class="text-[12px] text-slate-500 mt-2">* 입력 변경 시 실시간 갱신</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT: Ratios -->
+    <section id="tab-ratios" class="mt-6 hidden">
+      <div id="ratioCards" class="grid md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+      <div class="bg-white rounded-xl2 border-2 border-wiggle-yellow/40 p-5 mt-6">
+        <h3 class="font-display text-lg text-wiggle-navy mb-2">퀵 체크</h3>
+        <div class="grid md:grid-cols-2 gap-4 text-sm" id="quickChecks"></div>
+      </div>
+    </section>
+
+    <!-- CONTENT: About -->
+    <section id="tab-about" class="mt-6 hidden">
+      <div class="bg-white rounded-xl2 border-2 border-wiggle-green/30 p-5 prose max-w-none">
+        <h2 class="font-display">이 도구에 대하여</h2>
+        <p>회사 숫자를 입력하면 유동성·레버리지·효율성·수익성 지표를 즉시 계산합니다. 분모가 없거나 0이면 “—”로 표시됩니다. 입력 값은 브라우저 로컬 저장소에 보관됩니다.</p>
+        <h3 class="font-display">주요 공식</h3>
+        <ul>
+          <li><b>Current</b> = 유동자산 / 유동부채</li>
+          <li><b>Quick</b> = (유동자산 − 재고) / 유동부채</li>
+          <li><b>Cash</b> = (현금및현금성자산 + 단기금융자산) / 유동부채</li>
+          <li><b>Debt Ratio</b> = 총부채 / 총자산</li>
+          <li><b>D/E</b> = 총부채 / 자본</li>
+          <li><b>Interest Coverage</b> = 영업이익(EBIT) / 이자비용</li>
+          <li><b>Turnovers</b> = 매출원가 or 매출 / 평균잔액</li>
+          <li><b>DIO</b>=365/재고회전, <b>DSO</b>=365/채권회전, <b>DPO</b>=365/채무회전, <b>CCC</b>=DIO+DSO−DPO</li>
+          <li><b>Asset Turnover</b> = 매출 / 평균 총자산</li>
+          <li><b>Margins</b> = (총이익·영업이익·순이익) / 매출</li>
+          <li><b>ROA</b>=순이익/평균 총자산, <b>ROE</b>=순이익/평균 자본</li>
+        </ul>
+        <p class="text-xs text-slate-500">본 도구는 교육/정보 제공 목적이며 투자 자문이 아닙니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ---------- Utilities ----------
+    const $ = (q) => document.querySelector(q);
+    const $$ = (q) => Array.from(document.querySelectorAll(q));
+
+    const toNum = (v) => {
+      if (v === undefined || v === null || v === "") return 0;
+      const n = Number(String(v).replace(/,/g, ""));
+      return Number.isFinite(n) ? n : 0;
+    };
+    const safeDiv = (num, den) => (!Number.isFinite(num) || !Number.isFinite(den) || den === 0) ? NaN : num/den;
+    const pct = (v) => Number.isFinite(v) ? (v*100).toFixed(1)+"%" : "—";
+    const avg = (beg, end, explicit) => Number.isFinite(explicit) ? explicit : (Number.isFinite(beg) && Number.isFinite(end) ? (beg+end)/2 : undefined);
+    const daysFromTurnover = (turn) => (Number.isFinite(turn) && turn!==0) ? 365/turn : NaN;
+
+    const LS_KEY = "finance-ratio-inputs-html";
+    const THEME_KEY = "finance-ratio-theme";
+
+    // ---------- Schema ----------
+    const fields = {
+      income: [
+        ["revenue", "매출"],
+        ["cogs", "매출원가"],
+        ["ebit", "영업이익(EBIT)"],
+        ["interest", "이자비용"],
+        ["netIncome", "당기순이익"],
+      ],
+      balanceEnd: [
+        ["totalAssetsEnd", "총자산(기말)"],
+        ["totalLiabEnd", "총부채(기말)"],
+        ["equityEnd", "자본(기말)"],
+        ["currentAssetsEnd", "유동자산(기말)"],
+        ["currentLiabEnd", "유동부채(기말)"],
+        ["inventoryEnd", "재고자산(기말)"],
+        ["cashAndEquivEnd", "현금및현금성(기말)"],
+        ["mktSecuritiesEnd", "단기금융자산(기말)"],
+        ["arEnd", "매출채권(기말)"],
+        ["apEnd", "매입채무(기말)"],
+      ],
+      balanceBeg: [
+        ["totalAssetsBeg", "총자산(기초)"],
+        ["equityBeg", "자본(기초)"],
+        ["inventoryBeg", "재고자산(기초)"],
+        ["arBeg", "매출채권(기초)"],
+        ["apBeg", "매입채무(기초)"],
+      ],
+    };
+
+    const state = loadState();
+
+    // ---------- Build Inputs ----------
+    function mkFieldRow(key, label) {
+      const wrap = document.createElement('div');
+      wrap.className = 'grid gap-1';
+      const l = document.createElement('label');
+      l.className = 'text-[15px] text-slate-700';
+      l.textContent = `${label} (${state.currency})`;
+      l.setAttribute('for', key);
+      const i = document.createElement('input');
+      i.id = key; i.inputMode = 'decimal'; i.placeholder = '0';
+      i.className = 'border-2 rounded-full px-4 py-2 focus:ring-2 focus:ring-wiggle-blue focus:outline-none';
+      i.value = state[key] ?? '';
+      i.addEventListener('input', () => { state[key] = i.value; saveState(); computeAndRender(); });
+      wrap.appendChild(l); wrap.appendChild(i);
+      return wrap;
+    }
+
+    function buildForms() {
+      const incomeBox = $('#incomeFields');
+      const endBox = $('#balanceEndFields');
+      const begBox = $('#balanceBegFields');
+      incomeBox.innerHTML = endBox.innerHTML = begBox.innerHTML = '';
+      fields.income.forEach(([k,lab]) => incomeBox.appendChild(mkFieldRow(k,lab)));
+      fields.balanceEnd.forEach(([k,lab]) => endBox.appendChild(mkFieldRow(k,lab)));
+      fields.balanceBeg.forEach(([k,lab]) => begBox.appendChild(mkFieldRow(k,lab)));
+      $('#autoGross').checked = state.autoGrossProfit ?? true;
+      $('#currency').value = state.currency ?? '₩';
+    }
+
+    // ---------- Ratios ----------
+    function compute() {
+      const s = {...state};
+      const rev = toNum(s.revenue);
+      const c = toNum(s.cogs);
+      const ebit = toNum(s.ebit);
+      const intExp = toNum(s.interest);
+      const ni = toNum(s.netIncome);
+
+      const ca = toNum(s.currentAssetsEnd);
+      const cl = toNum(s.currentLiabEnd);
+      const inv = toNum(s.inventoryEnd);
+      const cash = toNum(s.cashAndEquivEnd);
+      const mkt = toNum(s.mktSecuritiesEnd);
+
+      const taEnd = toNum(s.totalAssetsEnd);
+      const tlEnd = toNum(s.totalLiabEnd);
+      const eqEnd = toNum(s.equityEnd);
+
+      const taBeg = toNum(s.totalAssetsBeg);
+      const eqBeg = toNum(s.equityBeg);
+
+      const invBeg = toNum(s.inventoryBeg);
+      const arBeg = toNum(s.arBeg);
+      const apBeg = toNum(s.apBeg);
+      const invEnd = toNum(s.inventoryEnd);
+      const arEnd = toNum(s.arEnd);
+      const apEnd = toNum(s.apEnd);
+
+      const gp = (s.autoGrossProfit ?? true) ? Math.max(rev - c, 0) : 0;
+
+      const avgInventory = avg(invBeg, invEnd);
+      const avgAR = avg(arBeg, arEnd);
+      const avgAP = avg(apBeg, apEnd);
+      const avgAssets = avg(taBeg, taEnd);
+      const avgEquity = avg(eqBeg, eqEnd);
+
+      // Liquidity
+      const currentRatio = safeDiv(ca, cl);
+      const quickRatio = safeDiv(Math.max(ca - inv, 0), cl);
+      const cashRatio = safeDiv(cash + mkt, cl);
+
+      // Leverage
+      const debtRatio = safeDiv(tlEnd, taEnd);
+      const debtToEquity = safeDiv(tlEnd, eqEnd);
+      const interestCoverage = safeDiv(ebit, intExp);
+
+      // Efficiency
+      const invTurn = Number.isFinite(avgInventory ?? NaN) ? safeDiv(c, avgInventory) : NaN;
+      const arTurn = Number.isFinite(avgAR ?? NaN) ? safeDiv(rev, avgAR) : NaN;
+      const apTurn = Number.isFinite(avgAP ?? NaN) ? safeDiv(c, avgAP) : NaN;
+
+      const dio = daysFromTurnover(invTurn);
+      const dso = daysFromTurnover(arTurn);
+      const dpo = daysFromTurnover(apTurn);
+      const ccc = (Number.isFinite(dio)||Number.isFinite(dso)||Number.isFinite(dpo)) ? (dio||0) + (dso||0) - (dpo||0) : NaN;
+      const assetTurnover = Number.isFinite(avgAssets ?? NaN) ? safeDiv(rev, avgAssets) : NaN;
+
+      // Profitability
+      const grossMargin = safeDiv(gp, rev);
+      const opMargin = safeDiv(ebit, rev);
+      const netMargin = safeDiv(ni, rev);
+      const roa = Number.isFinite(avgAssets ?? NaN) ? safeDiv(ni, avgAssets) : NaN;
+      const roe = Number.isFinite(avgEquity ?? NaN) ? safeDiv(ni, avgEquity) : NaN;
+
+      return { rev,c,ebit,intExp,ni, ca,cl,inv,cash,mkt, taEnd,tlEnd,eqEnd, gp, avgInventory,avgAR,avgAP,avgAssets,avgEquity,
+        currentRatio,quickRatio,cashRatio, debtRatio,debtToEquity,interestCoverage, invTurn,arTurn,apTurn,dio,dso,dpo,ccc,
+        assetTurnover,grossMargin,opMargin,netMargin,roa,roe };
+    }
+
+    const ratioSpec = [
+      { emoji:'💧', chip:'bg-wiggle-blue/10 text-wiggle-blue', group:'유동성', name:'Current Ratio', key:'currentRatio', fmt: (v)=> Number.isFinite(v)? v.toFixed(2):'—', tip:'유동자산/유동부채'},
+      { emoji:'💧', chip:'bg-wiggle-blue/10 text-wiggle-blue', group:'유동성', name:'Quick Ratio', key:'quickRatio', fmt: (v)=> Number.isFinite(v)? v.toFixed(2):'—', tip:'(유동자산−재고)/유동부채'},
+      { emoji:'💧', chip:'bg-wiggle-blue/10 text-wiggle-blue', group:'유동성', name:'Cash Ratio', key:'cashRatio', fmt: (v)=> Number.isFinite(v)? v.toFixed(2):'—', tip:'(현금및현금성+단기금융)/유동부채'},
+      { emoji:'📊', chip:'bg-wiggle-pink/10 text-wiggle-pink', group:'레버리지', name:'Debt Ratio', key:'debtRatio', fmt:pct, tip:'총부채/총자산'},
+      { emoji:'📊', chip:'bg-wiggle-pink/10 text-wiggle-pink', group:'레버리지', name:'Debt-to-Equity', key:'debtToEquity', fmt:(v)=> Number.isFinite(v)? v.toFixed(2):'—', tip:'총부채/자본'},
+      { emoji:'📊', chip:'bg-wiggle-pink/10 text-wiggle-pink', group:'레버리지', name:'Interest Coverage', key:'interestCoverage', fmt:(v)=> Number.isFinite(v)? v.toFixed(2):'—', tip:'EBIT/이자비용'},
+      { emoji:'⚡', chip:'bg-wiggle-yellow/30 text-wiggle-navy', group:'효율성', name:'Inventory Turnover', key:'invTurn', fmt:(v)=> Number.isFinite(v)? v.toFixed(2):'—', tip:'매출원가/평균재고'},
+      { emoji:'⚡', chip:'bg-wiggle-yellow/30 text-wiggle-navy', group:'효율성', name:'Receivables Turnover', key:'arTurn', fmt:(v)=> Number.isFinite(v)? v.toFixed(2):'—', tip:'매출/평균매출채권'},
+      { emoji:'⚡', chip:'bg-wiggle-yellow/30 text-wiggle-navy', group:'효율성', name:'Payables Turnover', key:'apTurn', fmt:(v)=> Number.isFinite(v)? v.toFixed(2):'—', tip:'매출원가/평균매입채무'},
+      { emoji:'⚡', chip:'bg-wiggle-yellow/30 text-wiggle-navy', group:'효율성', name:'DIO', key:'dio', fmt:(v)=> Number.isFinite(v)? Math.round(v)+" days":'—', tip:'365/재고회전'},
+      { emoji:'⚡', chip:'bg-wiggle-yellow/30 text-wiggle-navy', group:'효율성', name:'DSO', key:'dso', fmt:(v)=> Number.isFinite(v)? Math.round(v)+" days":'—', tip:'365/채권회전'},
+      { emoji:'⚡', chip:'bg-wiggle-yellow/30 text-wiggle-navy', group:'효율성', name:'DPO', key:'dpo', fmt:(v)=> Number.isFinite(v)? Math.round(v)+" days":'—', tip:'365/채무회전'},
+      { emoji:'⚡', chip:'bg-wiggle-yellow/30 text-wiggle-navy', group:'효율성', name:'CCC', key:'ccc', fmt:(v)=> Number.isFinite(v)? Math.round(v)+" days":'—', tip:'DIO+DSO−DPO'},
+      { emoji:'🌱', chip:'bg-wiggle-green/10 text-wiggle-green', group:'수익성', name:'Total Asset Turnover', key:'assetTurnover', fmt:(v)=> Number.isFinite(v)? v.toFixed(2):'—', tip:'매출/평균총자산'},
+      { emoji:'🌱', chip:'bg-wiggle-green/10 text-wiggle-green', group:'수익성', name:'Gross Margin', key:'grossMargin', fmt:pct, tip:'매출총이익/매출'},
+      { emoji:'🌱', chip:'bg-wiggle-green/10 text-wiggle-green', group:'수익성', name:'Operating Margin', key:'opMargin', fmt:pct, tip:'EBIT/매출'},
+      { emoji:'🌱', chip:'bg-wiggle-green/10 text-wiggle-green', group:'수익성', name:'Net Margin', key:'netMargin', fmt:pct, tip:'당기순이익/매출'},
+      { emoji:'🌱', chip:'bg-wiggle-green/10 text-wiggle-green', group:'수익성', name:'ROA', key:'roa', fmt:pct, tip:'당기순이익/평균총자산'},
+      { emoji:'🌱', chip:'bg-wiggle-green/10 text-wiggle-green', group:'수익성', name:'ROE', key:'roe', fmt:pct, tip:'당기순이익/평균자본'},
+    ];
+
+    function metricRowHTML(emoji, label, value, note, chip) {
+      const shown = value;
+      return \`<div class="flex items-center justify-between py-2 border-b last:border-b-0">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">\${emoji}</span>
+          <span class="text-sm font-semibold">\${label}</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full \${chip}">\${note}</span>
+        </div>
+        <span class="text-sm \${shown==='—' ? 'opacity-50' : 'font-bold'}">\${shown}</span>
+      </div>\`;
+    }
+
+    function renderRatios(data){
+      // Grouped cards
+      const groups = [...new Set(ratioSpec.map(r=>r.group))];
+      const cards = groups.map(g=>{
+        const headerChip =
+          g==='유동성' ? 'bg-wiggle-blue text-white' :
+          g==='레버리지' ? 'bg-wiggle-pink text-white' :
+          g==='효율성' ? 'bg-wiggle-yellow text-wiggle-navy' :
+          'bg-wiggle-green text-white';
+        const inner = ratioSpec.filter(r=>r.group===g).map(r=>{
+          const val = r.fmt(data[r.key]);
+          return metricRowHTML(r.emoji, r.name, val, r.name.split(' ')[0], r.chip);
+        }).join('');
+        return \`<div class="bg-white rounded-xl2 border-2 p-5 shadow-soft" style="border-color: rgba(16,42,131,0.12)">
+          <div class="inline-block mb-2 px-3 py-1 rounded-full text-xs font-bold \${headerChip}">\${g}</div>
+          \${inner}
+        </div>\`;
+      }).join('');
+      $('#ratioCards').innerHTML = cards;
+
+      // Snapshot (top-right card on Inputs)
+      const snapshot = [
+        ['Current', data.currentRatio, 'text-wiggle-blue'],
+        ['Quick', data.quickRatio, 'text-wiggle-pink'],
+        ['Debt Ratio', data.debtRatio, 'text-wiggle-green', true],
+        ['CCC (days)', data.ccc, 'text-wiggle-navy'],
+      ].map(([k,v,cls,isPct]) => {
+        const shown = Number.isFinite(v) ? (isPct ? (v*100).toFixed(1)+'%' : (k.includes('days')? Math.round(v)+'d' : (v).toFixed(2))) : '—';
+        return \`<div class="rounded-xl border-2 p-3" style="border-color: rgba(16,42,131,0.12)">
+          <div class="text-[12px] text-slate-500 mb-1">\${k}</div>
+          <div class="text-xl font-display font-semibold \${cls}">\${shown}</div>
+        </div>\`;
+      }).join('');
+      $('#snapshotBox').innerHTML = snapshot;
+
+      $('#heroCurrent').textContent = Number.isFinite(data.currentRatio)? data.currentRatio.toFixed(2):'—';
+      $('#heroQuick').textContent   = Number.isFinite(data.quickRatio)? data.quickRatio.toFixed(2):'—';
+      $('#heroDebt').textContent    = Number.isFinite(data.debtRatio)? (data.debtRatio*100).toFixed(1)+'%':'—';
+      $('#heroCCC').textContent     = Number.isFinite(data.ccc)? Math.round(data.ccc)+'d':'—';
+
+      $('#quickChecks').innerHTML = \`
+        <div class="rounded-xl border-2 p-3" style="border-color: rgba(16,42,131,0.12)">
+          <p class="font-semibold mb-2">유동성 스냅샷</p>
+          <ul class="list-disc pl-4 space-y-1">
+            <li>Current ratio = \${Number.isFinite(data.currentRatio)? data.currentRatio.toFixed(2):'—'} (업종 따라 다르나 보수적 기준 ≥ 1.2)</li>
+            <li>Quick ratio = \${Number.isFinite(data.quickRatio)? data.quickRatio.toFixed(2):'—'}</li>
+            <li>Cash ratio = \${Number.isFinite(data.cashRatio)? data.cashRatio.toFixed(2):'—'}</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border-2 p-3" style="border-color: rgba(16,42,131,0.12)">
+          <p class="font-semibold mb-2">운전자본 사이클</p>
+          <ul class="list-disc pl-4 space-y-1">
+            <li>DIO = \${Number.isFinite(data.dio)? Math.round(data.dio):'—'} days</li>
+            <li>DSO = \${Number.isFinite(data.dso)? Math.round(data.dso):'—'} days</li>
+            <li>DPO = \${Number.isFinite(data.dpo)? Math.round(data.dpo):'—'} days</li>
+            <li>CCC = \${Number.isFinite(data.ccc)? Math.round(data.ccc):'—'} days</li>
+          </ul>
+        </div>\`;
+    }
+
+    // ---------- State, Storage ----------
+    function loadState(){
+      try { return JSON.parse(localStorage.getItem(LS_KEY)) || { autoGrossProfit:true, currency:'₩' }; } catch { return { autoGrossProfit:true, currency:'₩' }; }
+    }
+    function saveState(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+
+    // ---------- Compute + Render ----------
+    function computeAndRender(){
+      state.autoGrossProfit = $('#autoGross').checked;
+      state.currency = $('#currency').value || '₩';
+      // refresh labels with currency
+      ['#incomeFields label', '#balanceEndFields label', '#balanceBegFields label'].forEach(sel => {
+        document.querySelectorAll(sel).forEach(l=>{
+          l.textContent = l.textContent.replace(/\s*\(.+\)$/, '');
+          l.textContent = \`\${l.textContent} (\${state.currency})\`;
+        });
+      });
+      const data = compute();
+      renderRatios(data);
+      saveState();
+    }
+
+    // ---------- Tabs ----------
+    $$('.tab-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const t = btn.dataset.tab;
+        $$('.tab-btn').forEach(b=> b.classList.remove('bg-wiggle-blue','text-white','shadow-candy'));
+        if (t==='inputs') btn.classList.add('bg-wiggle-blue','text-white','shadow-candy');
+        else if (t==='ratios') btn.classList.add('bg-white','border-2','border-wiggle-blue','text-wiggle-blue');
+        else btn.classList.add('bg-white','border-2','border-wiggle-pink','text-wiggle-pink');
+        ['inputs','ratios','about'].forEach(id=>{
+          const sec = document.getElementById('tab-'+id);
+          sec.classList.toggle('hidden', id!==t);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // ---------- Buttons ----------
+    $('#btnSample').addEventListener('click', ()=>{
+      Object.assign(state, {
+        revenue: '1200000000',
+        cogs: '720000000',
+        ebit: '180000000',
+        interest: '40000000',
+        netIncome: '120000000',
+        currentAssetsEnd: '650000000',
+        currentLiabEnd: '400000000',
+        inventoryEnd: '200000000',
+        cashAndEquivEnd: '150000000',
+        mktSecuritiesEnd: '30000000',
+        totalAssetsEnd: '1500000000',
+        totalLiabEnd: '800000000',
+        equityEnd: '700000000',
+        totalAssetsBeg: '1350000000',
+        equityBeg: '650000000',
+        inventoryBeg: '190000000',
+        arBeg: '120000000',
+        apBeg: '90000000',
+        arEnd: '140000000',
+        apEnd: '110000000',
+      });
+      buildForms();
+      computeAndRender();
+    });
+
+    $('#btnReset').addEventListener('click', ()=>{
+      localStorage.removeItem(LS_KEY);
+      Object.keys(state).forEach(k=> delete state[k]);
+      Object.assign(state, { autoGrossProfit:true, currency:'₩' });
+      buildForms();
+      computeAndRender();
+    });
+
+    $('#btnExport').addEventListener('click', ()=>{
+      const data = compute();
+      const spec = ratioSpec;
+      const rows = [['Group','Metric','Value']];
+      for (const r of spec){
+        const val = r.fmt(data[r.key]);
+        rows.push([r.group, r.name, val]);
+      }
+      const csv = rows.map(r=> r.map(v=> `"\${String(v).replace(/"/g,'""')}"`).join(',')).join('\\n');
+      const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'finance-ratios.csv'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Theme toggle
+    const applyTheme = () => {
+      const dark = localStorage.getItem(THEME_KEY) === 'dark';
+      document.documentElement.classList.toggle('dark', dark);
+      $('#btnTheme').textContent = dark ? '☀️' : '🌙';
+    };
+    $('#btnTheme').addEventListener('click', ()=>{
+      const cur = localStorage.getItem(THEME_KEY) === 'dark';
+      localStorage.setItem(THEME_KEY, cur ? 'light' : 'dark');
+      applyTheme();
+    });
+
+    // ---------- Init ----------
+    buildForms();
+    computeAndRender();
+    applyTheme();
+  </script>
+</body>
+</html>
